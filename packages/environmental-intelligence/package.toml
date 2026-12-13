@@ -1,0 +1,14 @@
+id = "environmental-intelligence"
+status = "manifest_ready"
+scientific_objective = "Environmental chemistry, agricultural modeling, soil microbiology with uncertainty"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+
+[springs]
+required = ["wetSpring", "airSpring", "groundSpring"]
+
+[capabilities.required]
+methods = ["science.diversity", "science.et0_fao56", "measurement.bootstrap"]
+
+[limitations]
+notes = ["Runner deferred pending authorized environmental datasets"]

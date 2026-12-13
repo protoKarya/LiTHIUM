@@ -1,0 +1,20 @@
+[workspace]
+# Isolate from parent N:\Gaia\Cargo.toml (invalid nest stub).
+
+[package]
+name = "lithium"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "LiTHIUM — applied scientific intelligence packages for protoKarya (composes ecoPrimals + Springs)"
+repository = "https://github.com/protoKarya/LiTHIUM"
+readme = "README.md"
+keywords = ["science", "bioinformatics", "gaia", "ecoprimals", "protokarya"]
+categories = ["science", "command-line-utilities"]
+
+[[bin]]
+name = "lithium"
+path = "src/main.rs"
+
+[dependencies]
+# Zero heavy deps — LiTHIUM composes ecosystem capabilities; Python package runners do science math.

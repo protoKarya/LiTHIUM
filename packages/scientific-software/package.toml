@@ -1,0 +1,15 @@
+id = "scientific-software"
+status = "manifest_ready"
+scientific_objective = "Scientific software implementation, acceleration, and numerical validation"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+
+[springs]
+required = ["hotSpring"]
+optional = ["rustChip", "coralForge"]
+
+[capabilities.required]
+methods = ["coding.forgejo", "inference.ollama"]
+
+[limitations]
+notes = ["Compose barraCuda / coralReef / ToadStool via primals — do not vendor GPU stacks here"]

@@ -1,0 +1,14 @@
+id = "scientific-ai"
+status = "manifest_ready"
+scientific_objective = "Local model evaluation for scientific reasoning, structured output, and tool-use reliability"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+
+[springs]
+required = ["neuralSpring", "groundSpring"]
+
+[capabilities.required]
+methods = ["inference.ollama"]
+
+[limitations]
+notes = ["Use Wave J neural eval patterns; no silent cloud; feed gaps to neuralSpring"]

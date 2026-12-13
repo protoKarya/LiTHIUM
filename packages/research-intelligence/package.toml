@@ -1,0 +1,15 @@
+id = "research-intelligence"
+status = "manifest_ready"
+scientific_objective = "Private local research assistant: ingest, retrieve, reason, report"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+
+[capabilities.required]
+methods = ["inference.ollama", "storage.qdrant", "hud.loopback"]
+
+[authorization]
+human_required_for_client_data = true
+client_isolation = "data/client-workspaces"
+
+[limitations]
+notes = ["No confidential client data in public repos or shared Gaia memory"]

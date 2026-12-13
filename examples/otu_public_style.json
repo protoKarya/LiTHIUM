@@ -1,0 +1,11 @@
+{
+  "dataset": "synthetic_public_style_rehearsal",
+  "not_patient_data": true,
+  "format": "OTU count table",
+  "sites": {
+    "site_A_control": [120, 80, 45, 30, 15, 8, 3, 1, 1, 0, 0],
+    "site_B_treated": [200, 40, 35, 10, 5, 2, 1, 0, 0, 0, 0],
+    "site_C_reference": [90, 90, 90, 60, 40, 20, 10, 5, 2, 1, 1]
+  },
+  "notes": "Replace with authorized public BioProject-derived OTU/FASTQ under contract workspace."
+}

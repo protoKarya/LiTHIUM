@@ -1,0 +1,41 @@
+# LiTHIUM composition graph — semantic capability identity, not permanent machine roles.
+[graph]
+name = "lithium-bioinformatics-rehearsal"
+version = "0.1.0"
+description = "wetSpring diversity × groundSpring uncertainty × Gaia report × mesh place"
+package = "bioinformatics"
+
+[[nodes]]
+id = "discover"
+capability = "mesh.discover"
+surface = "/api/mesh-capabilities"
+
+[[nodes]]
+id = "place"
+capability = "capability.place"
+workload = "bioinformatics"
+depends_on = ["discover"]
+
+[[nodes]]
+id = "diversity"
+capability = "science.diversity"
+spring = "wetSpring"
+depends_on = ["place"]
+
+[[nodes]]
+id = "uncertainty"
+capability = "measurement.bootstrap"
+spring = "groundSpring"
+depends_on = ["diversity"]
+
+[[nodes]]
+id = "report"
+capability = "inference.ollama"
+optional = true
+depends_on = ["uncertainty"]
+
+[[nodes]]
+id = "persist"
+capability = "artifact.persist"
+outputs = ["validation/out/bioinformatics_results.json"]
+depends_on = ["report"]

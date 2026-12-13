@@ -1,0 +1,17 @@
+id = "analytical-chemistry"
+status = "manifest_ready"
+scientific_objective = "LC-MS / PFAS research data analysis with QC and uncertainty — not accredited laboratory testing"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+
+[springs]
+required = ["wetSpring", "groundSpring"]
+
+[capabilities.required]
+methods = ["science.diversity", "measurement.bootstrap"]
+
+[acceptance]
+disclaimer = "computational demonstration · not accredited laboratory testing"
+
+[limitations]
+notes = ["Working runner deferred — compose wetSpring Jones/PFAS tracks when client dataset authorized"]

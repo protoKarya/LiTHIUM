@@ -1,0 +1,61 @@
+# LiTHIUM service package — capability-addressed (not a Spring, not a primal)
+id = "bioinformatics"
+status = "working_rehearsal"
+scientific_objective = "Reproducible microbial community diversity analysis with uncertainty-aware reporting"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+
+[springs]
+required = ["wetSpring", "groundSpring"]
+optional = ["neuralSpring", "primalSpring"]
+
+[capabilities.required]
+methods = [
+  "science.diversity",
+  "measurement.bootstrap",
+]
+
+[capabilities.optional]
+methods = [
+  "science.taxonomy",
+  "inference.ollama",
+]
+
+[inputs]
+formats = ["OTU count table (site × features JSON)", "future: FASTQ via wetSpring pipeline"]
+validation = "non-negative counts; at least one positive feature"
+example = "examples/otu_public_style.json"
+
+[outputs]
+artifacts = [
+  "scientific_report.md",
+  "results.json",
+  "reproducibility_manifest.json",
+  "figures/tables embedded in JSON",
+]
+
+[acceptance]
+reference = "uniform 4-class Shannon == ln(4) within 1e-12"
+numerical_tolerances = "shannon relative parity vs wetSpring barracuda::stats::diversity"
+statistical_uncertainty = "bootstrap CI n=2000 seed=42"
+disclaimer = "computational scientific analysis · not accredited laboratory testing"
+
+[resources]
+cpu = "sufficient"
+gpu = "optional (wetSpring GPU diversity when stamped)"
+ram_hint_mib = 512
+no_permanent_gate_bind = true
+
+[authorization]
+human_required_for_client_data = true
+auto_submit_marketplaces = false
+
+[limitations]
+notes = [
+  "Full DADA2/UniFrac Rust pipeline not invoked in v0.1 rehearsal",
+  "Synthetic public-style OTU for unpaid internal rehearsal",
+  "Replace inputs under client workspace for contracts",
+]
+
+[runner]
+command = "python packages/bioinformatics/run.py"

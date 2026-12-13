@@ -1,0 +1,7 @@
+[reference]
+name = "uniform_shannon_ln4"
+method = "science.diversity"
+input = [25.0, 25.0, 25.0, 25.0]
+expected = "ln(4)"
+tolerance = 1e-12
+source = "wetSpring barracuda::bio::diversity doctest"
