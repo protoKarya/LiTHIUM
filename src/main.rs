@@ -69,10 +69,17 @@ fn run_bioinformatics(root: &Path) -> ExitCode {
         eprintln!("capability_unavailable: {}", runner.display());
         return ExitCode::FAILURE;
     }
-    let status = Command::new("python")
+    // Prefer python3 (LAN Linux); fall back to python (Windows / some PATH layouts).
+    let mut status = Command::new("python3")
         .arg(&runner)
         .current_dir(root)
         .status();
+    if status.is_err() {
+        status = Command::new("python")
+            .arg(&runner)
+            .current_dir(root)
+            .status();
+    }
     match status {
         Ok(s) if s.success() => ExitCode::SUCCESS,
         Ok(s) => {
@@ -80,7 +87,7 @@ fn run_bioinformatics(root: &Path) -> ExitCode {
             ExitCode::FAILURE
         }
         Err(e) => {
-            eprintln!("capability_unavailable: python ({e})");
+            eprintln!("capability_unavailable: python3/python ({e})");
             ExitCode::FAILURE
         }
     }
