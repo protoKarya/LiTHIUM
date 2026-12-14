@@ -71,6 +71,35 @@ fn parse_args() -> (bool, Vec<String>) {
     (json, rest)
 }
 
+fn run_bioinformatics(root: &Path) -> ExitCode {
+    let runner = root.join("packages/bioinformatics/run.py");
+    if !runner.is_file() {
+        eprintln!("capability_unavailable: {}", runner.display());
+        return ExitCode::FAILURE;
+    }
+    let mut status = Command::new("python3")
+        .arg(&runner)
+        .current_dir(root)
+        .status();
+    if status.is_err() {
+        status = Command::new("python")
+            .arg(&runner)
+            .current_dir(root)
+            .status();
+    }
+    match status {
+        Ok(s) if s.success() => ExitCode::SUCCESS,
+        Ok(s) => {
+            eprintln!("bioinformatics runner exit {:?}", s.code());
+            ExitCode::FAILURE
+        }
+        Err(e) => {
+            eprintln!("capability_unavailable: python3/python ({e})");
+            ExitCode::FAILURE
+        }
+    }
+}
+
 fn help() -> ExitCode {
     eprintln!(
         "\
