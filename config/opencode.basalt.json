@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "basalt": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Basalt local",
+      "options": {
+        "baseURL": "http://127.0.0.1:18080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4": {
+          "name": "qwen4"
+        }
+      }
+    }
+  },
+  "model": "basalt/qwen4",
+  "share": "disabled",
+  "permission": {
+    "edit": "allow",
+    "bash": "allow",
+    "webfetch": "deny",
+    "external_directory": "deny"
+  }
+}

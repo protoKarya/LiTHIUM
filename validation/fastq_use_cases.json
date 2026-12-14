@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "organ": "lithium-fastq-use-cases",
+  "law": "cover ~20% with local invocable fixtures · wetSpring parsers · no DADA2 claim · no silent SRA fetch",
+  "target_coverage_pct": 20,
+  "use_cases": [
+    {"id": "UC01_parse_plain_se", "stage": "io", "title": "Parse plain single-end FASTQ", "priority": 1},
+    {"id": "UC02_parse_gzip_se", "stage": "io", "title": "Parse gzip single-end FASTQ", "priority": 1},
+    {"id": "UC03_parse_paired", "stage": "io", "title": "Parse paired R1/R2 FASTQ", "priority": 1},
+    {"id": "UC04_qc_trim_window", "stage": "qc", "title": "Sliding-window quality trim", "priority": 1},
+    {"id": "UC05_qc_low_retention", "stage": "qc", "title": "Low-quality cohort (high discard)", "priority": 2},
+    {"id": "UC06_derep_abundance", "stage": "derep", "title": "Dereplicate sequences → abundance", "priority": 1},
+    {"id": "UC07_shannon_diversity", "stage": "diversity", "title": "Shannon from abundances", "priority": 1},
+    {"id": "UC08_sparse_community", "stage": "diversity", "title": "Sparse / low-diversity community", "priority": 2},
+    {"id": "UC09_rich_community", "stage": "diversity", "title": "Richer multi-ASV community", "priority": 2},
+    {"id": "UC10_truncated_gzip", "stage": "io", "title": "Truncated gzip recovery", "priority": 3},
+    {"id": "UC11_empty_fastq", "stage": "io", "title": "Empty FASTQ edge", "priority": 3},
+    {"id": "UC12_phred33", "stage": "qc", "title": "Phred33 quality encoding", "priority": 2},
+    {"id": "UC13_miseq_amplicon_len", "stage": "amplicon", "title": "MiSeq-SOP-like ~250bp amplicons", "priority": 1},
+    {"id": "UC14_algae_pond_profile", "stage": "amplicon", "title": "Algae pond / Wageningen-style profile", "priority": 2},
+    {"id": "UC15_soil_amplicon", "stage": "amplicon", "title": "Soil microbiome amplicon profile", "priority": 2},
+    {"id": "UC16_paired_overlap_sim", "stage": "merge", "title": "Paired-end overlap merge (simulated)", "priority": 2},
+    {"id": "UC17_chimera_like", "stage": "qc", "title": "Chimera-like concatenated reads", "priority": 3},
+    {"id": "UC18_public_bioproject_fetch", "stage": "ingress", "title": "Public BioProject FASTQ staged fetch", "priority": 2},
+    {"id": "UC19_dada2_asv", "stage": "denoise", "title": "DADA2 ASV denoising via wetSpring", "priority": 1, "engine": "wetspring-barracuda"},
+    {"id": "UC20_unifrac", "stage": "phylogeny", "title": "UniFrac distance via wetSpring", "priority": 1, "engine": "wetspring-barracuda"}
+  ],
+  "wave_l_20pct_set": [
+    "UC01_parse_plain_se",
+    "UC02_parse_gzip_se",
+    "UC03_parse_paired",
+    "UC04_qc_trim_window",
+    "UC06_derep_abundance",
+    "UC07_shannon_diversity",
+    "UC13_miseq_amplicon_len"
+  ],
+  "note": "7/20 = 35% of catalog listed as target; evidence runner must prove ≥20% with status=covered"
+}
