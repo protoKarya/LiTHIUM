@@ -6,3 +6,6 @@ __pycache__/
 .env
 *.pem
 *.key
+
+# Public ENA FASTQ (UC18) — multi-GB, stay on nest disk
+client-workspaces/_public_refs/fastq/

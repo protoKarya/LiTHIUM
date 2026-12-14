@@ -22,9 +22,15 @@ methods = [
 ]
 
 [inputs]
-formats = ["OTU count table (site × features JSON)", "future: FASTQ via wetSpring pipeline"]
-validation = "non-negative counts; at least one positive feature"
+formats = [
+  "OTU count table (site × features JSON)",
+  "FASTQ / FASTQ.gz via wetSpring parsers (fixture pack · ~20%+ use-case coverage)",
+]
+validation = "non-negative counts; at least one positive feature · FASTQ Phred33"
 example = "examples/otu_public_style.json"
+fastq_fixtures = "validation/fixtures/fastq/"
+fastq_use_cases = "validation/fastq_use_cases.json"
+fastq_coverage_api = "/api/fastq-coverage"
 
 [outputs]
 artifacts = [
@@ -52,9 +58,11 @@ auto_submit_marketplaces = false
 
 [limitations]
 notes = [
-  "Full DADA2/UniFrac Rust pipeline not invoked in v0.1 rehearsal",
+  "UC19/UC20 call wetSpring barracuda DADA2 denoise and UniFrac. They are not a second implementation.",
+  "FASTQ fixture pack covers parse/QC/derep/Shannon/amplicon/truncated-gzip/overlap-merge/chimera-like — not denoise",
   "Synthetic public-style OTU for unpaid internal rehearsal",
   "Replace inputs under client workspace for contracts",
+  "Public BioProject fetch remains human-gated (GAIA_FETCH_FASTQ=1)",
 ]
 
 [runner]

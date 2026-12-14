@@ -3,10 +3,10 @@
 
 [package]
 name = "lithium"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"
-description = "LiTHIUM — applied scientific intelligence packages for protoKarya (composes ecoPrimals + Springs)"
+description = "LiTHIUM — thin native client for applied local intelligence (composes Basalt, Ollama, ATOMIC, Fleet, Springs, HUD)"
 repository = "https://github.com/protoKarya/LiTHIUM"
 readme = "README.md"
 keywords = ["science", "bioinformatics", "gaia", "ecoprimals", "protokarya"]

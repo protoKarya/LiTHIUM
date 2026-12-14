@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import time
 import urllib.request
@@ -95,21 +96,33 @@ def place_mesh():
 
 
 def gaia_report(ctx: str) -> str:
+    if os.environ.get("GAIA_SCIENCE_REPORT", "1") == "0":
+        return "interpretation withheld · numbers below are the evidence"
+    host = os.environ.get("OLLAMA_HOST", "127.0.0.1:11434").rstrip("/")
+    if not host.startswith("http"):
+        host = "http://" + host
+    options = {"num_predict": 360, "temperature": 0, "num_ctx": 2048}
+    if os.environ.get("GAIA_NUM_GPU", "") != "":
+        options["num_gpu"] = int(os.environ["GAIA_NUM_GPU"])
+    if os.environ.get("GAIA_NUM_THREAD", "") != "":
+        options["num_thread"] = int(os.environ["GAIA_NUM_THREAD"])
     body = json.dumps(
         {
             "model": "qwen3:8b",
             "prompt": (
-                "Write 4 short client-facing paragraphs from ONLY these numbers. "
+                "Write 4 short paragraphs from ONLY these numbers. "
+                "Label the text as interpretation, not as a measurement. "
                 "No fabricated citations. Not accredited lab testing.\n" + ctx + "\nReport:"
             ),
             "stream": False,
             "think": False,
-            "options": {"num_predict": 360},
+            "keep_alive": "30s",
+            "options": options,
         }
     ).encode()
     try:
         req = urllib.request.Request(
-            "http://127.0.0.1:11434/api/generate",
+            host + "/api/generate",
             data=body,
             headers={"Content-Type": "application/json"},
         )
@@ -136,6 +149,11 @@ def main():
 
     ref_h = shannon([25, 25, 25, 25])
     ref_ok = abs(ref_h - math.log(4)) < 1e-12
+    sampling = []
+    if os.environ.get("GAIA_BOOT_SWEEP", "") == "1":
+        for seed in (42, 43, 44):
+            row = bootstrap_shannon(next(iter(sites.values())), n_boot=400, seed=seed)
+            sampling.append({"seed": seed, "estimate": row["estimate"], "ci_lower": row["ci_lower"], "ci_upper": row["ci_upper"]})
     place = place_mesh()
     report = gaia_report(json.dumps({"diversity": wet, "uncertainty": unc}, indent=2))
 
@@ -146,7 +164,12 @@ def main():
         "springs": ["wetSpring", "groundSpring"],
         "placement": place,
         "wetSpring": {"methods": ["science.diversity"], "metrics": wet, "validation": {"uniform_shannon_ln4": ref_ok}},
-        "groundSpring": {"methods": ["measurement.bootstrap"], "uncertainty": unc},
+        "groundSpring": {
+            "methods": ["measurement.bootstrap"],
+            "uncertainty": unc,
+            "sampling_variation": sampling,
+            "note": "The seed sweep is sampling variation. It is not a second confidence interval and not measurement error.",
+        },
         "report": report,
         "resources": {"elapsed_s": round(time.time() - t0, 2)},
         "disclaimer": "unpaid internal rehearsal · not customer acceptance · not accredited lab testing",

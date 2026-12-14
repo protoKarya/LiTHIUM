@@ -21,18 +21,16 @@ It is **not** a new primal, Spring, Gaia, HUD, or inference engine. It **compose
 ## Quick start
 
 ```bash
-# list capability-addressed packages
-cargo run -- list
-
-# show bioinformatics manifest
-cargo run -- show bioinformatics
-
-# run unpaid scientific rehearsal (public-style OTU + bootstrap CI + optional local report)
-cargo run -- run
-# or: python packages/bioinformatics/run.py
+cargo build --release --manifest-path protoKarya/LiTHIUM/Cargo.toml
+lithium status
+lithium discover
+lithium run bioinformatics
+lithium ask -- "Reply with exactly one word: ready."
 ```
 
-Requires: Python 3. Optional: local Ollama `:11434` and Gaia HUD `:8095` for mesh place + report.
+Command contract: `docs/CLI.md`. Machine output: add `--json`.
+
+Requires: Python 3 for scientific packages. Inference seats are discovered, not bundled. Production Ollama pin is `qwen3:8b`.
 
 ## Packages
 
